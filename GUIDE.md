@@ -256,6 +256,7 @@ draft: true
 | `fee` | 학회비 |
 | `feeExemption` | 학회비 면제 대상 |
 | `cafeUrl` | 네이버 카페 주소 |
+| `cafeRecruitUrl` | 가입 안내 Process 칸의 "네이버 카페" 링크 (모집 공지 게시판 주소) |
 | `instagram` | 인스타그램 아이디 (예: `"@ksu_kfec"`) |
 | `instagramUrl` | 인스타그램 주소 |
 
