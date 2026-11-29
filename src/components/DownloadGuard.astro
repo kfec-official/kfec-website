@@ -1,0 +1,97 @@
+---
+// 리포트 PDF 다운로드 횟수 제한 (브라우저 기준)
+// 1분 안에 LIMIT회를 넘으면 남은 시간 동안 다운로드 버튼을 막습니다.
+// ※ 정적 사이트라 서버에서 막는 것이 아니며, PDF 주소로 직접 접근하는 것은 막지 못합니다.
+const LIMIT = 5;
+const WINDOW_SECONDS = 60;
+---
+
+<div
+  id="download-guard"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-5"
+  data-limit={LIMIT}
+  data-window={WINDOW_SECONDS}
+>
+  <p id="download-guard-msg" class="hidden max-w-xl bg-ink px-5 py-3 text-center text-sm text-white shadow-lg"></p>
+</div>
+
+<script>
+  const box = document.getElementById('download-guard');
+  const msg = document.getElementById('download-guard-msg');
+  const LIMIT = Number(box?.dataset.limit ?? 5);
+  const WINDOW = Number(box?.dataset.window ?? 60) * 1000;
+  const KEY = 'kfec-download-log';
+  let timer: number | undefined;
+
+  const read = (): number[] => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+      return Array.isArray(raw) ? raw.filter((t) => typeof t === 'number') : [];
+    } catch {
+      return [];
+    }
+  };
+  const write = (list: number[]) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(list));
+    } catch {
+      /* 저장 불가 환경에서는 메모리 기준으로만 동작 */
+    }
+  };
+
+  let memory: number[] = [];
+  const recent = () => {
+    const now = Date.now();
+    const list = [...read(), ...memory].filter((t, i, a) => now - t < WINDOW && a.indexOf(t) === i);
+    return list.sort((a, b) => a - b);
+  };
+
+  const buttons = () => Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-report-download]'));
+
+  const setBlocked = (blocked: boolean) => {
+    for (const a of buttons()) {
+      if (blocked) a.setAttribute('aria-disabled', 'true');
+      else a.removeAttribute('aria-disabled');
+    }
+  };
+
+  const showWait = () => {
+    if (!msg) return;
+    window.clearInterval(timer);
+    const tick = () => {
+      const list = recent();
+      if (list.length < LIMIT) {
+        msg.classList.add('hidden');
+        setBlocked(false);
+        window.clearInterval(timer);
+        return;
+      }
+      const wait = Math.ceil((list[0] + WINDOW - Date.now()) / 1000);
+      msg.textContent = `다운로드는 1분에 최대 ${LIMIT}회까지 가능합니다. ${wait}초 후에 다시 시도해 주세요.`;
+      msg.classList.remove('hidden');
+      setBlocked(true);
+    };
+    tick();
+    timer = window.setInterval(tick, 1000);
+  };
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-report-download]');
+    if (!a) return;
+    const list = recent();
+    if (list.length >= LIMIT) {
+      e.preventDefault();
+      showWait();
+      return;
+    }
+    const now = Date.now();
+    memory = [...list, now];
+    write(memory);
+    if (memory.length >= LIMIT) showWait();
+  });
+
+  // 다른 탭에서 한도를 넘긴 상태로 페이지를 연 경우
+  if (recent().length >= LIMIT) showWait();
+</script>
