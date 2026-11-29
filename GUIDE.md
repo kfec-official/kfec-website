@@ -257,6 +257,8 @@ draft: true
 | `feeExemption` | 학회비 면제 대상 |
 | `cafeUrl` | 네이버 카페 주소 |
 | `cafeRecruitUrl` | 가입 안내 Process 칸의 "네이버 카페" 링크 (모집 공지 게시판 주소) |
+| `googleSiteVerification` | 구글 서치 콘솔 인증 코드 (content="..." 안의 값만) |
+| `naverSiteVerification` | 네이버 서치어드바이저 인증 코드 (content="..." 안의 값만) |
 | `instagram` | 인스타그램 아이디 (예: `"@ksu_kfec"`) |
 | `instagramUrl` | 인스타그램 주소 |
 
