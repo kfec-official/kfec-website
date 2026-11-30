@@ -264,7 +264,7 @@ draft: true
 
 큰따옴표 안의 글자만 바꾸고 → **Commit changes...** → **Commit changes**
 
-### 멤버 명단 (About · Members)
+### 멤버 명단 (MEMBERS 메뉴)
 **[멤버 명단 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/members.json)**
 
 수료 기준을 충족한 학회원만 적습니다. 기수 1개가 `{ }` 한 묶음입니다.
