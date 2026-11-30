@@ -140,3 +140,8 @@ npm run build    # dist/ 폴더에 정적 사이트 생성
 - 배포 주소: `SITE_URL`, `BASE_PATH` 환경 변수로 결정 (`astro.config.mjs` 참고)
 - 색상·폰트: `src/styles/global.css` 의 `@theme`
 - 사이트맵: `@astrojs/sitemap` 이 `sitemap-index.xml` 생성, `robots.txt` 는 `src/pages/robots.txt.ts`
+
+### 실전자산운용 관리 프로그램
+- `tools/portfolio-manager/` — 설치 없이 브라우저로 여는 운용 관리 프로그램입니다. 사용법은 [그 폴더의 README](tools/portfolio-manager/README.md)를 보세요.
+- 이 폴더는 홈페이지에 공개되지 않습니다. 홈페이지에는 시세 파일 `prices.json`만 올라갑니다.
+- 배포 작업이 평일 16:20, 06:40(한국 시간)에 자동으로 다시 실행되어 시세를 갱신합니다. 종목 목록은 저장소 변수 `PRICE_SYMBOLS`에 적습니다.
