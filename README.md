@@ -142,6 +142,7 @@ npm run build    # dist/ 폴더에 정적 사이트 생성
 - 사이트맵: `@astrojs/sitemap` 이 `sitemap-index.xml` 생성, `robots.txt` 는 `src/pages/robots.txt.ts`
 
 ### 실전자산운용 관리 프로그램
-- `tools/portfolio-manager/` — 설치 없이 브라우저로 여는 운용 관리 프로그램입니다. 사용법은 [그 폴더의 README](tools/portfolio-manager/README.md)를 보세요.
-- 이 폴더는 홈페이지에 공개되지 않습니다. 홈페이지에는 시세 파일 `prices.json`만 올라갑니다.
-- 배포 작업이 평일 16:20, 06:40(한국 시간)에 자동으로 다시 실행되어 시세를 갱신합니다. 종목 목록은 저장소 변수 `PRICE_SYMBOLS`에 적습니다.
+- 주소: https://kfec-official.github.io/kfec-website/portfolio-manager/ (홈페이지 푸터의 PORTFOLIO 링크)
+- 프로그램 파일: `public/portfolio-manager/index.html` / 사용 설명서: [tools/portfolio-manager/README.md](tools/portfolio-manager/README.md)
+- 운용 데이터는 각자 브라우저에만 저장됩니다. 실제 운용 데이터(백업 JSON)는 이 저장소에 올리지 마세요.
+- 배포 작업이 평일 16:20, 06:40(한국 시간)에 자동으로 다시 실행되어 시세 파일 `prices.json`을 갱신합니다. 종목 목록은 저장소 변수 `PRICE_SYMBOLS`에 적습니다.
