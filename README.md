@@ -141,9 +141,7 @@ npm run build    # dist/ 폴더에 정적 사이트 생성
 - 색상·폰트: `src/styles/global.css` 의 `@theme`
 - 사이트맵: `@astrojs/sitemap` 이 `sitemap-index.xml` 생성, `robots.txt` 는 `src/pages/robots.txt.ts`
 
-### 실전자산운용 관리 프로그램
-- 주소: https://kfec-official.github.io/kfec-website/portfolio-manager/ (홈페이지 메뉴의 PORTFOLIO) — 방문자는 보기 전용
-- 운영진 입력: 주소 끝에 `?admin` → 입력 후 **공개용 파일 내보내기**로 받은 기간 파일(예: `2026.json`)을 `public/portfolio-manager/funds/`에 올리면 공개됩니다. 기간마다 파일이 쌓여 지난 운용도 볼 수 있습니다
-- 프로그램 파일: `public/portfolio-manager/index.html` / 사용 설명서: [tools/portfolio-manager/README.md](tools/portfolio-manager/README.md)
-- 공개할 데이터는 `public/portfolio-manager/funds/` 폴더의 기간 파일뿐입니다. 그 밖의 백업 JSON은 저장소에 올리지 마세요.
-- 배포 작업이 평일 16:20, 06:40(한국 시간)에 자동으로 다시 실행되어 시세 파일 `prices.json`을 갱신합니다. 종목 목록은 저장소 변수 `PRICE_SYMBOLS`에 적습니다.
+### 실전자산운용 관리 프로그램 (내부용)
+- `tools/portfolio-manager/` — 운영진이 내려받아 쓰는 프로그램입니다. 홈페이지에는 올라가지 않습니다. 사용법은 [그 폴더의 README](tools/portfolio-manager/README.md)를 보세요.
+- 실제 운용 데이터(백업 JSON)는 이 저장소에 올리지 마세요.
+- 프로그램의 **시세 자동 갱신**용으로, 배포 작업이 평일 16:20, 06:40(한국 시간)에 시세 파일 `prices.json`(종목 코드·가격만)을 만듭니다. 종목 목록은 저장소 변수 `PRICE_SYMBOLS`에 적습니다.

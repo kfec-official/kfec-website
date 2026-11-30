@@ -15,12 +15,7 @@ const base = process.env.BASE_PATH || '/';
 export default defineConfig({
   site,
   base,
-  integrations: [
-    sitemap({
-      // Astro 페이지가 아닌 정적 페이지(자산운용 프로그램)도 사이트맵에 넣기
-      customPages: [new URL(`${base.replace(/\/$/, '')}/portfolio-manager/`, site).href],
-    }),
-  ],
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },
