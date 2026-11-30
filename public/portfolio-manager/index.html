@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>KFEC 자산운용 관리</title>
+<title>KFEC 실전자산운용 | 경성대학교 금융투자학회</title>
+<meta name="description" content="경성대학교 금융투자학회 KFEC의 실전자산운용 현황. 보유자산, 자산배분, 성과분석(TWR·MDD·샤프), 리밸런싱·한도 점검을 공개합니다.">
 <style>
 :root{
   --navy:#06377b; --navy-dark:#042a5f; --ink:#0f1b2d; --paper:#f6f5f1; --card:#ffffff;
@@ -65,6 +65,8 @@ td input{width:110px;padding:4px 6px;text-align:right}
 #toast.on{opacity:1}
 body.ro .w{display:none!important}
 body.ro td input{pointer-events:none;border-color:transparent;background:transparent}
+body.ro #setForm :is(input,select),body.ro #limitForm :is(input,select),body.ro #priceForm :is(input,select){pointer-events:none;background:var(--soft)}
+body.ro #priceForm label:has(input[type=checkbox]){display:none}
 .who{font-size:11px;color:var(--muted)}
 .btn.o{background:transparent;color:var(--navy)}
 .btn.sm{padding:3px 8px;font-size:12px;font-weight:600}
@@ -98,7 +100,7 @@ svg text{fill:var(--muted);font-size:11px}
 <body>
 <header>
   <div class="wrap">
-    <div><h1 id="fundTitle">KFEC 실전자산운용</h1><div class="sub">경성대학교 금융투자학회 · 포트폴리오 관리 및 분석</div></div>
+    <div><h1 id="fundTitle">KFEC 실전자산운용</h1><div class="sub"><a href="../" style="color:inherit">경성대학교 금융투자학회 홈페이지</a> · 포트폴리오 관리 및 분석</div></div>
     <div class="sub"><span id="asOf"></span><span class="badge" id="modeBadge">로컬 모드</span></div>
   </div>
 </header>
@@ -286,20 +288,24 @@ svg text{fill:var(--muted);font-size:11px}
       <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" name="auto" style="width:auto">열 때 자동 갱신 (이 브라우저)</label>
       <div><button class="btn w">저장</button></div>
     </form>
-    <h3>조회할 종목 코드 등록 (처음 한 번 + 종목이 바뀔 때)</h3>
-    <ol class="small" style="padding-left:18px;margin:0 0 8px">
+    <h3 class="w">조회할 종목 코드 등록 (처음 한 번 + 종목이 바뀔 때)</h3>
+    <ol class="small w" style="padding-left:18px;margin:0 0 8px">
       <li>GitHub 저장소 → <b>Settings</b> → <b>Secrets and variables</b> → <b>Actions</b> → <b>Variables</b> 탭</li>
       <li><b>New repository variable</b> → 이름 <code>PRICE_SYMBOLS</code>, 값에 아래 목록을 붙여 넣고 저장</li>
       <li><b>Actions</b> 탭 → <b>GitHub Pages 배포</b> → <b>Run workflow</b> 로 바로 갱신 (또는 다음 정기 갱신을 기다림)</li>
     </ol>
-    <div class="row"><input id="symList" readonly style="flex:1"><button class="btn o" id="symCopy" type="button">복사</button></div>
-    <p class="muted small">국내 종목은 6자리 코드(예: 005930), 해외는 Yahoo 티커(예: MSFT, 7203.T)를 씁니다. 공개 시세 파일에는 종목 코드와 가격만 담기고 보유 수량·금액은 담기지 않습니다.</p>
+    <div class="row w"><input id="symList" readonly style="flex:1"><button class="btn o" id="symCopy" type="button">복사</button></div>
+    <p class="muted small w">국내 종목은 6자리 코드(예: 005930), 해외는 Yahoo 티커(예: MSFT, 7203.T)를 씁니다. 공개 시세 파일에는 종목 코드와 가격만 담기고 보유 수량·금액은 담기지 않습니다.</p>
   </div>
   <h2>데이터 관리</h2>
   <div class="card">
     <p class="note" id="sharedNote" style="display:none"><b>공유 모드</b>입니다. 모든 입력은 이 페이지를 쓰는 학회원 모두에게 실시간으로 반영되고, 거래·종목마다 마지막 입력자가 기록됩니다. 그래도 운용회의 뒤에는 JSON 백업을 남겨 두세요. 기존 로컬 버전 백업 파일을 <b>JSON 불러오기</b>로 올리면 그대로 옮겨집니다.</p>
     <p class="note" id="localNote">데이터는 <b>이 브라우저에만</b> 자동 저장됩니다. 다른 컴퓨터나 다른 학회원과 공유하려면 <b>JSON 내보내기</b>로 파일을 받아 공유 드라이브·카페에 올리고, 받은 사람은 <b>JSON 불러오기</b>를 하세요. 운용회의 뒤에는 꼭 백업 파일을 남겨 두세요.</p>
+    <p class="note" id="pubNote" style="display:none">학회가 공개한 <b>실전자산운용 현황</b>입니다. 보기 전용이며, 데이터는 운영진이 갱신합니다. 현재가는 홈페이지 시세 파일로 자동 반영됩니다.</p>
+    <p class="note" id="adminNote" style="display:none"><b>관리자 모드</b>입니다. 입력한 내용은 이 브라우저에만 저장됩니다. 홈페이지 방문자에게 보여 주려면 <b>공개용 파일 내보내기</b>로 받은 <code>data.json</code> 을 GitHub 저장소의 <code>public/portfolio-manager/</code> 폴더에 올리세요.</p>
     <div class="row">
+      <button class="btn w admin-only" id="exportPublic" type="button">공개용 파일 내보내기 (data.json)</button>
+      <button class="btn o w admin-only" id="loadPublic" type="button">공개 데이터 불러오기</button>
       <button class="btn" id="exportJson">JSON 내보내기 (백업)</button>
       <label class="btn o w" style="flex-direction:row;color:var(--navy)">JSON 불러오기<input type="file" id="importJson" accept=".json,application/json" class="hide"></label>
       <button class="btn o w" id="loadSample">예시 데이터 불러오기</button>
@@ -420,6 +426,10 @@ const DEFAULT_PRICE_URL = 'https://kfec-official.github.io/kfec-website/prices.j
 let S = load();
 /* 공유 모드(claude.ai Artifact의 db)일 때의 상태 */
 const SH = {on:false, db:null, user:null, uid:null, canWrite:true, ready:false};
+/* 공개 모드(홈페이지에서 연 방문자 화면): 운영진이 올린 data.json 을 보기 전용으로 표시 */
+const PUB = {on:false, missing:false};
+const ADMIN = /[?&#]admin\b/.test(location.search + location.hash);
+const ON_WEB = /^https?:$/.test(location.protocol);
 
 function load(){
   try { const raw = localStorage.getItem(KEY); if (raw) return migrate(JSON.parse(raw)); } catch(e) {}
@@ -438,6 +448,7 @@ let lastCfg = '', cfgTimer = null, cfgChain = Promise.resolve();
 
 /** 화면 갱신 + 저장. 로컬 모드는 브라우저에, 공유 모드는 설정 문서만 (목록은 put/del이 저장) */
 function save(){
+  if (PUB.on){ render(); return; }
   if (SH.on){
     const c = JSON.stringify(cfgOf(S));
     if (SH.ready && SH.canWrite && c !== lastCfg){
@@ -1088,6 +1099,16 @@ async function download(name, text, type = 'application/json'){
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 $('#exportJson').onclick = () => download(`kfec-portfolio-${today()}.json`, JSON.stringify(S, null, 2));
+$('#exportPublic').onclick = () => download('data.json', JSON.stringify(S));
+$('#loadPublic').onclick = async () => {
+  try {
+    const res = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    if (!(await ask('홈페이지에 공개된 데이터로 이 브라우저의 데이터를 바꿉니다. 계속할까요?', '불러오기'))) return;
+    await replaceAll(d); toast('공개 데이터를 불러왔습니다.');
+  } catch(e){ toast('공개 데이터를 불러오지 못했습니다 (' + (e.message || e) + ').'); }
+};
 $('#importJson').onchange = e => {
   const file = e.target.files[0]; if (!file) return;
   const r = new FileReader();
@@ -1357,10 +1378,14 @@ $('#csvApply').onclick = async () => {
 
 /* ============ 공유 모드 (claude.ai Artifact) ============ */
 function applyMode(){
-  document.body.classList.toggle('ro', SH.on && !SH.canWrite);
-  $('#modeBadge').textContent = !SH.on ? '로컬 모드' : !SH.ready ? '공유 모드 · 연결 중' : SH.canWrite ? '공유 모드 · 실시간' : '공유 모드 · 보기 전용';
-  $('#sharedNote').style.display = SH.on ? '' : 'none';
-  $('#localNote').style.display = SH.on ? 'none' : '';
+  document.body.classList.toggle('ro', PUB.on || (SH.on && !SH.canWrite));
+  $('#modeBadge').textContent = PUB.on ? '공개 · 보기 전용' : !SH.on ? (ADMIN && ON_WEB ? '관리자 모드' : '로컬 모드') : !SH.ready ? '공유 모드 · 연결 중' : SH.canWrite ? '공유 모드 · 실시간' : '공유 모드 · 보기 전용';
+  $('#sharedNote').style.display = SH.on && !PUB.on ? '' : 'none';
+  $('#localNote').style.display = SH.on || PUB.on ? 'none' : '';
+  $('#pubNote').style.display = PUB.on ? '' : 'none';
+  $$('#setForm input, #limitForm input, #priceForm input, #setForm select').forEach(el => { if (PUB.on) el.setAttribute('readonly', ''); else if (el.id !== 'symList') el.removeAttribute('readonly'); });
+  $('#adminNote').style.display = !PUB.on && !SH.on && ADMIN && ON_WEB ? '' : 'none';
+  $$('.admin-only').forEach(el => el.classList.toggle('hide', PUB.on || SH.on || !ON_WEB));
   $$('.local-only').forEach(el => el.classList.toggle('hide', SH.on));
 }
 async function resolveNames(){
@@ -1402,9 +1427,26 @@ async function startShared(){
 }
 
 /* ============ 시작 ============ */
-render(); applyMode();
-if (!SH.on && autoOn() && S.assets.length) refreshPrices(true);
-startShared();
+/** 홈페이지 주소로 연 방문자: 공개 데이터(data.json)를 보기 전용으로 표시 */
+async function startPublic(){
+  if (!ON_WEB || ADMIN || (window.claude && typeof window.claude.use === 'function')) return false;
+  PUB.on = true; S = blank(); applyMode(); render();
+  try {
+    const res = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    S = migrate(await res.json());
+  } catch(e){ PUB.missing = true; }
+  render();
+  if (PUB.missing) toast('아직 공개된 운용 데이터가 없습니다.', 5000);
+  else if (S.assets.length) refreshPrices(true);
+  return true;
+}
+(async () => {
+  if (await startPublic()) return;
+  render(); applyMode();
+  if (!SH.on && autoOn() && S.assets.length) refreshPrices(true);
+  startShared();
+})();
 try { const t = sessionStorage.getItem('kfec-pm-tab'); if (t) $(`#tabs [data-t="${t}"]`)?.click(); } catch(e) {}
 </script>
 </body>

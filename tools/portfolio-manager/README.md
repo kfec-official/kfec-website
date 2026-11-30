@@ -4,10 +4,23 @@
 **설치가 필요 없습니다.** `index.html` 파일 하나를 크롬·엣지·사파리로 열면 바로 동작합니다.
 인터넷 연결이 없어도 됩니다.
 
-> **바로 열기: https://kfec-official.github.io/kfec-website/portfolio-manager/**
+> **방문자용(보기 전용): https://kfec-official.github.io/kfec-website/portfolio-manager/**
+> **운영진용(입력): https://kfec-official.github.io/kfec-website/portfolio-manager/?admin**
 >
-> 프로그램 파일은 `public/portfolio-manager/index.html` 에 있고, 홈페이지에 공개되어 누구나 열 수 있습니다.
-> 입력한 운용 데이터는 **각자의 브라우저에만** 저장되므로, 페이지가 공개되어도 다른 사람에게 데이터가 보이지 않습니다.
+> - 방문자는 운영진이 공개한 운용 현황(`data.json`)을 **보기만** 할 수 있습니다. 현재가는 시세 파일로 자동 반영됩니다.
+> - 운영진은 주소 끝에 `?admin`을 붙여 열면 입력할 수 있습니다. 입력 내용은 **그 브라우저에만** 저장되고, 홈페이지에는 아래 "홈페이지에 공개하기"를 해야 반영됩니다.
+> - 공개 데이터는 GitHub 저장소를 고칠 수 있는 운영진만 바꿀 수 있습니다. (`?admin`으로 다른 사람이 입력해도 그 사람 브라우저에만 남습니다)
+
+## 홈페이지에 공개하기 (운영진)
+
+1. 운영진용 주소(`…/portfolio-manager/?admin`)에서 거래·평가 기록을 입력합니다.
+2. **설정·데이터 → 공개용 파일 내보내기 (data.json)** 를 눌러 `data.json` 을 받습니다.
+3. GitHub 저장소의 [public/portfolio-manager 폴더](https://github.com/kfec-official/kfec-website/upload/main/public/portfolio-manager)에 `data.json` 을 올리고 **Commit changes** 를 누릅니다. (같은 이름이면 새 파일로 바뀝니다)
+4. 1~2분 뒤 방문자 화면에 반영됩니다.
+
+- 다른 컴퓨터에서 이어서 입력하려면 `?admin` 주소에서 **공개 데이터 불러오기** 를 누르면 공개된 데이터로 시작할 수 있습니다.
+- `data.json` 은 누구나 볼 수 있습니다. 보유 수량·금액·거래 내역·운용 코멘트가 모두 공개되니, 올리기 전에 공개해도 되는 내용인지 확인하세요.
+- 프로그램 파일은 `public/portfolio-manager/index.html` 에 있습니다.
 
 ## 두 가지 사용 방법
 
@@ -96,7 +109,7 @@ GitHub 저장소 **Settings → Secrets and variables → Actions → Variables 
 - 다른 학회원과 공유하거나 컴퓨터를 바꿀 때는 **설정·데이터 → JSON 내보내기**로 파일을 받아
   학회 공유 드라이브·카페에 올리고, 받는 사람은 **JSON 불러오기**를 하세요.
 - 브라우저 기록 삭제 시 데이터가 지워질 수 있으니, **운용회의 뒤에는 꼭 JSON 백업**을 남기세요.
-- 실제 운용 데이터(백업 JSON)는 이 공개 저장소에 올리지 마세요.
+- 공개용 `data.json` 외의 백업 JSON은 이 공개 저장소에 올리지 마세요.
 
 ## 계산 기준
 

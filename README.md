@@ -142,7 +142,8 @@ npm run build    # dist/ 폴더에 정적 사이트 생성
 - 사이트맵: `@astrojs/sitemap` 이 `sitemap-index.xml` 생성, `robots.txt` 는 `src/pages/robots.txt.ts`
 
 ### 실전자산운용 관리 프로그램
-- 주소: https://kfec-official.github.io/kfec-website/portfolio-manager/ (홈페이지 푸터의 PORTFOLIO 링크)
+- 주소: https://kfec-official.github.io/kfec-website/portfolio-manager/ (홈페이지 메뉴의 PORTFOLIO) — 방문자는 보기 전용
+- 운영진 입력: 주소 끝에 `?admin` → 입력 후 **공개용 파일 내보내기**로 받은 `data.json`을 `public/portfolio-manager/`에 올리면 공개됩니다
 - 프로그램 파일: `public/portfolio-manager/index.html` / 사용 설명서: [tools/portfolio-manager/README.md](tools/portfolio-manager/README.md)
-- 운용 데이터는 각자 브라우저에만 저장됩니다. 실제 운용 데이터(백업 JSON)는 이 저장소에 올리지 마세요.
+- 공개할 데이터는 `public/portfolio-manager/data.json` 하나뿐입니다. 그 밖의 백업 JSON은 저장소에 올리지 마세요.
 - 배포 작업이 평일 16:20, 06:40(한국 시간)에 자동으로 다시 실행되어 시세 파일 `prices.json`을 갱신합니다. 종목 목록은 저장소 변수 `PRICE_SYMBOLS`에 적습니다.
