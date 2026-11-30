@@ -25,7 +25,6 @@ const cohorts = (members as Cohort[]).map((c) => {
     <section class="grid gap-4 md:grid-cols-[9rem_1fr] md:gap-8">
       <div class="md:pt-3">
         <h3 class="font-serif text-3xl font-bold text-navy">{c.cohort}</h3>
-        <p class="num mt-1 text-sm text-muted">{c.list.length}명</p>
       </div>
       <ul class="grid grid-cols-2 border-t-2 border-navy sm:grid-cols-3 lg:grid-cols-4">
         {c.list.map((m) => (
