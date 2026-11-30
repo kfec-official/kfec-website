@@ -20,13 +20,18 @@ const cohorts = (members as Cohort[]).map((c) => {
   .sort((a, b) => (parseInt(b.cohort, 10) || 0) - (parseInt(a.cohort, 10) || 0));
 ---
 
-<div class="space-y-12">
+<div>
   {cohorts.map((c) => (
-    <section class="grid gap-4 md:grid-cols-[9rem_1fr] md:gap-8">
-      <div class="md:pt-3">
-        <h3 class="font-serif text-3xl font-bold text-navy">{c.cohort}</h3>
-      </div>
-      <ul class="grid grid-cols-2 border-t-2 border-navy sm:grid-cols-3 lg:grid-cols-4">
+    <details class="group border-b border-line">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-1 py-5 transition-colors hover:bg-white [&::-webkit-details-marker]:hidden">
+        <h3 class="font-serif text-2xl font-bold text-navy sm:text-3xl">{c.cohort}</h3>
+        <span class="flex items-center gap-2 text-sm font-bold text-navy">
+          <span class="group-open:hidden">명단 보기</span>
+          <span class="hidden group-open:inline">접기</span>
+          <svg class="transition-transform group-open:rotate-180" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </span>
+      </summary>
+      <ul class="mb-6 grid grid-cols-2 border-t border-line sm:grid-cols-3 lg:grid-cols-4">
         {c.list.map((m) => (
           <li class="flex items-baseline gap-2 border-b border-line bg-white px-5 py-4">
             <span class="font-bold text-ink">{m.name}</span>
@@ -34,6 +39,6 @@ const cohorts = (members as Cohort[]).map((c) => {
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   ))}
 </div>
