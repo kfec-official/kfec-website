@@ -15,7 +15,9 @@ const cohorts = (members as Cohort[]).map((c) => {
     .filter((m) => !topNames.has(m.name))
     .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
   return { cohort: c.cohort, list: [...top, ...rest] };
-});
+})
+  // 최근 기수가 위로 ("2기" → 2 처럼 숫자로 비교)
+  .sort((a, b) => (parseInt(b.cohort, 10) || 0) - (parseInt(a.cohort, 10) || 0));
 ---
 
 <div class="space-y-12">
