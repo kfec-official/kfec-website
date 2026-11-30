@@ -357,7 +357,7 @@ tfoot td{background:transparent;border-top:2px solid var(--ink)}
       <label>펀드 이름<input name="name"></label>
       <label>운용 시작일<input type="date" name="startDate"></label>
       <label>운용 종료(예정)일<input type="date" name="endDate"></label>
-      <label>기간 코드 (공개 파일 이름)<input name="code" placeholder="예: 2026"></label>
+      <label>기간 코드 (예: 2026)<input name="code" placeholder="예: 2026"></label>
       <label>벤치마크 이름<input name="benchName" placeholder="예: KOSPI"></label>
       <label>무위험수익률(연 %)<input name="rf" inputmode="decimal" placeholder="예: CD91 / 국고3년"></label>
       <label>USD 환율(원)<input name="USD" inputmode="decimal"></label>
@@ -973,7 +973,7 @@ function goldCalc(){
 function renderSet(){
   const f = $('#setForm'); if (f.contains(document.activeElement)) return;
   f.name.value = S.fund.name; f.startDate.value = S.fund.startDate || ''; f.endDate.value = S.fund.endDate || ''; f.code.value = S.fund.code || '';
-  $('#fundState').innerHTML = `${periodHtml(S.fund)} · 공개 파일 이름 <code>${esc(fundCode(S.fund))}.json</code>`;
+  $('#fundState').innerHTML = `${periodHtml(S.fund)} · 기간 코드 ${esc(fundCode(S.fund))}`;
   $('#closeFund').classList.toggle('hide', !!S.fund.closed); $('#reopenFund').classList.toggle('hide', !S.fund.closed); f.benchName.value = S.fund.benchName || ''; f.rf.value = S.fund.rf;
   ['USD','JPY','EUR','CNY'].forEach(k => f[k].value = S.fx[k]);
   const pf = $('#priceForm');
