@@ -1,0 +1,38 @@
+---
+import members from '../data/members.json';
+
+type Member = { name: string; note?: string };
+type Cohort = { cohort: string; top?: string[]; members: Member[] };
+
+// 기수별로 맨 앞 3명(top)은 적힌 순서 그대로, 나머지는 가나다순으로 정렬합니다.
+const cohorts = (members as Cohort[]).map((c) => {
+  const top: Member[] = (c.top ?? []).map((n) => {
+    const found = c.members.find((m) => m.name === n);
+    return found ?? { name: n };
+  });
+  const topNames = new Set(top.map((m) => m.name));
+  const rest = c.members
+    .filter((m) => !topNames.has(m.name))
+    .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  return { cohort: c.cohort, list: [...top, ...rest] };
+});
+---
+
+<div class="space-y-12">
+  {cohorts.map((c) => (
+    <section class="grid gap-4 md:grid-cols-[9rem_1fr] md:gap-8">
+      <div class="md:pt-3">
+        <h3 class="font-serif text-3xl font-bold text-navy">{c.cohort}</h3>
+        <p class="num mt-1 text-sm text-muted">{c.list.length}명</p>
+      </div>
+      <ul class="grid grid-cols-2 border-t-2 border-navy sm:grid-cols-3 lg:grid-cols-4">
+        {c.list.map((m) => (
+          <li class="flex items-baseline gap-2 border-b border-line bg-white px-5 py-4">
+            <span class="font-bold text-ink">{m.name}</span>
+            {m.note && <span class="text-xs text-muted">{m.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

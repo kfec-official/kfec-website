@@ -264,6 +264,27 @@ draft: true
 
 큰따옴표 안의 글자만 바꾸고 → **Commit changes...** → **Commit changes**
 
+### 멤버 명단 (About · Members)
+**[멤버 명단 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/members.json)**
+
+수료 기준을 충족한 학회원만 적습니다. 기수 1개가 `{ }` 한 묶음입니다.
+
+```json
+{
+  "cohort": "3기",
+  "top": ["홍길동", "김철수", "이영희"],
+  "members": [
+    { "name": "박민수" },
+    { "name": "최지은", "note": "조기취업자" }
+  ]
+}
+```
+
+- `top`: 맨 앞에 **적힌 순서대로** 나오는 3명
+- `members`: 나머지 학회원 — 순서 상관없이 적으면 **가나다순으로 자동 정렬**됩니다
+- `note`: 이름 옆에 작게 붙는 설명 (없으면 줄을 빼세요)
+- 새 기수는 마지막 묶음 `}` 뒤에 쉼표를 찍고 붙여 넣으세요.
+
 ### 주요 활동 목록 (About KFEC · What We Do)
 **[주요 활동 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/activities.json)**
 
