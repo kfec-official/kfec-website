@@ -285,6 +285,25 @@ draft: true
 - `note`: 이름 옆에 작게 붙는 설명 (없으면 줄을 빼세요)
 - 새 기수는 마지막 묶음 `}` 뒤에 쉼표를 찍고 붙여 넣으세요.
 
+### 임원진 (MEMBERS 메뉴 · Leadership)
+**[임원진 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/leadership.json)**
+
+임기 1개가 `{ }` 한 묶음입니다. 최근 임기가 자동으로 위에 나오고, 이름 옆 기수(1기·2기)는 멤버 명단에서 자동으로 찾아 붙습니다.
+
+```json
+{
+  "term": "제3대",
+  "period": "2027.09 – 현재",
+  "roles": [
+    { "title": "회장", "names": ["홍길동"] },
+    { "title": "부회장", "names": ["김철수", "이영희"] }
+  ]
+}
+```
+
+- 새 임원진이 생기면 이전 임기의 `"현재"`를 끝난 달(예: `2027.08`)로 바꿔 주세요.
+- 직책은 `roles`에 줄을 추가하면 됩니다. (예: `{ "title": "감사", "names": ["○○○"] }`)
+
 ### 주요 활동 목록 (About KFEC · What We Do)
 **[주요 활동 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/activities.json)**
 

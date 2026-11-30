@@ -18,6 +18,7 @@
 | Achievements (공모전 · 대외활동 · 진출) | `src/data/achievements.json` |
 | 주요 활동 목록 (What We Do) | `src/data/activities.json` |
 | 멤버 명단 (MEMBERS 메뉴) | `src/data/members.json` |
+| 임원진 (MEMBERS 메뉴 · Leadership) | `src/data/leadership.json` |
 | 정규 활동 시간, 학회비, 카페·인스타그램 주소 | `src/data/site.json` |
 
 > 대괄호로 된 글자(`[기업명]`, `[대회명]`, `[±0.00%]` 등)는 **아직 채우지 않은 자리표시**입니다. 실제 내용으로 바꿔 주세요.

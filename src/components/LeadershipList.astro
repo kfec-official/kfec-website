@@ -1,0 +1,45 @@
+---
+import leadership from '../data/leadership.json';
+import members from '../data/members.json';
+
+type Role = { title: string; names: string[] };
+type Term = { term: string; period?: string; roles: Role[] };
+type Cohort = { cohort: string; top?: string[]; members: { name: string }[] };
+
+// 이름 → 기수 (MEMBERS 명단에서 자동으로 찾기)
+const cohortOf = new Map<string, string>();
+for (const c of members as Cohort[]) {
+  for (const n of c.top ?? []) cohortOf.set(n, c.cohort);
+  for (const m of c.members) cohortOf.set(m.name, c.cohort);
+}
+
+// 최근 임기가 위로 ("제2대" → 2)
+const num = (t: string) => parseInt(t.replace(/[^0-9]/g, ''), 10) || 0;
+const terms = [...(leadership as Term[])].sort((a, b) => num(b.term) - num(a.term));
+---
+
+<div class="space-y-12">
+  {terms.map((t) => (
+    <section class="grid gap-4 md:grid-cols-[9rem_1fr] md:gap-8">
+      <div class="md:pt-3">
+        <h3 class="font-serif text-3xl font-bold text-navy">{t.term}</h3>
+        {t.period && <p class="num mt-1 text-sm text-muted">{t.period}</p>}
+      </div>
+      <dl class="divide-y divide-line border-t-2 border-navy border-b border-b-line bg-white">
+        {t.roles.map((r) => (
+          <div class="grid grid-cols-[4.5rem_1fr] items-baseline gap-4 px-5 py-4 sm:grid-cols-[6rem_1fr]">
+            <dt class="text-sm font-bold text-navy">{r.title}</dt>
+            <dd class="flex flex-wrap gap-x-6 gap-y-2">
+              {r.names.map((n) => (
+                <span class="whitespace-nowrap">
+                  <span class="font-bold text-ink">{n}</span>
+                  {cohortOf.get(n) && <span class="ml-1.5 text-xs text-muted">{cohortOf.get(n)}</span>}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+</div>
