@@ -42,7 +42,7 @@ const menu = [
       <p class="font-display text-xs font-bold tracking-[0.2em] text-white" lang="en">CONTACT</p>
       <ul class="mt-4 space-y-2.5 text-sm">
         <li>
-          <a href={site.cafeUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white hover:underline underline-offset-4">
+          <a href={site.cafeUrl} data-mobile-href={site.cafeMobileUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white hover:underline underline-offset-4">
             네이버 카페<span class="sr-only"> (새 창)</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
           </a>
@@ -60,7 +60,10 @@ const menu = [
   <div class="border-t border-white/15">
     <div class="container-page flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
       <p>KFEC의 리서치 자료는 학습 목적의 참고 자료이며 투자 권유가 아닙니다.</p>
-      <p class="num" lang="en">© 2026 KFEC. All rights reserved.</p>
+      <p class="flex items-center gap-4">
+        <button type="button" data-view-toggle class="hidden underline underline-offset-4 hover:text-white">PC 버전으로 보기</button>
+        <span class="num" lang="en">© 2026 KFEC. All rights reserved.</span>
+      </p>
     </div>
   </div>
 </footer>

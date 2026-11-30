@@ -21,7 +21,7 @@ const isActive = (href: string) =>
     <p>{site.affiliation}</p>
     <ul class="flex items-center gap-4">
       <li>
-        <a href={site.cafeUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline underline-offset-4">
+        <a href={site.cafeUrl} data-mobile-href={site.cafeMobileUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline underline-offset-4">
           네이버 카페<span class="sr-only"> (새 창)</span>
         </a>
       </li>
@@ -96,6 +96,9 @@ const isActive = (href: string) =>
           ><span lang="en">{item.label}</span></a>
         </li>
       ))}
+      <li class="pt-3 pb-1">
+        <button type="button" data-view-toggle class="hidden text-sm text-muted underline underline-offset-4">PC 버전으로 보기</button>
+      </li>
     </ul>
   </nav>
 </header>
