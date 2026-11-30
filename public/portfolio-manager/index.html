@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KFEC 실전자산운용 | 경성대학교 금융투자학회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&family=Playfair+Display:wght@700;900&display=swap">
 <meta name="description" content="경성대학교 금융투자학회 KFEC의 실전자산운용 현황. 보유자산, 자산배분, 성과분석(TWR·MDD·샤프), 리밸런싱·한도 점검을 공개합니다.">
 <style>
 :root{
@@ -95,13 +98,93 @@ svg text{fill:var(--muted);font-size:11px}
   main{padding:0}
 }
 @media (max-width:600px){ .kpi .v{font-size:17px} }
+/* ===== KFEC 디자인: 홈페이지와 같은 톤 ===== */
+:root{--navy:#06377b;--navy-dark:#042a5f;--ink:#0f1b2d;--paper:#f6f5f1;--muted:#4b5563;--line:#dcdfe6;--soft:#f1f3f7;--up:#b42318;--down:#1d4ed8}
+body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.num-d{font-family:"Playfair Display","Noto Sans KR",serif;font-variant-numeric:lining-nums tabular-nums}
+.topbar{background:#042a5f;color:#c9d6ea;font-size:12px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.topbar a{color:#c9d6ea;text-decoration:none}
+.topbar a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+header{padding-block:24px}
+header .hd{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.logo{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:32px;letter-spacing:.02em;line-height:1}
+.brand .divider{width:1px;align-self:stretch;background:rgba(255,255,255,.3)}
+.eyebrow{font-family:"Playfair Display",Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.2em;color:#c9d6ea;text-transform:uppercase}
+header h1{font-family:"Noto Serif KR",serif;font-size:22px;font-weight:700;margin:6px 0 0;letter-spacing:-.01em}
+.hdmeta{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0}
+.hdmeta div{border-left:1px solid rgba(255,255,255,.28);padding-left:14px}
+.hdmeta dt{font-size:11px;color:#c9d6ea}
+.hdmeta dd{margin:3px 0 0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;margin-left:6px;border:1px solid currentColor;vertical-align:1px}
+.badge{border-radius:0;background:transparent;border:1px solid rgba(201,214,234,.6);color:#fff;font-size:11px;margin:0}
+nav{border-bottom:1px solid var(--line);box-shadow:none}
+nav .wrap{gap:4px;padding:0 max(8px,env(safe-area-inset-left,0px))}
+nav button{font-size:14px;font-weight:700;padding:15px 14px 13px;border-bottom-width:2px;color:var(--muted)}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--navy);border-bottom-color:var(--navy)}
+.periodbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.periodbar .wrap{display:flex;align-items:center;gap:14px;padding:12px max(16px,env(safe-area-inset-left,0px));overflow-x:auto}
+.periodbar .pl{font-family:"Playfair Display",Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--navy);white-space:nowrap}
+.plist{display:flex;gap:8px}
+.plist button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;cursor:pointer;white-space:nowrap}
+.plist button:hover{border-color:var(--navy)}
+.plist button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.plist .pd{font-weight:400;font-size:12px;opacity:.75;margin-left:6px;font-variant-numeric:tabular-nums}
+main{padding-block:28px}
+h2{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:700;border-bottom:2px solid var(--navy);padding-bottom:10px;margin:36px 0 16px;letter-spacing:-.01em}
+h2:first-child{margin-top:4px}
+section.tab > .row:first-child{border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:16px}
+section.tab > .row:first-child h2{border:0;padding:0;margin:0}
+h3{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.card{border-radius:0;padding:18px 20px;margin-bottom:16px}
+.card > h3:first-child,.card > .row:first-child{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px!important}
+.kpis{gap:0;background:transparent;border:0;margin-bottom:16px;padding:0 1px 1px 0}
+.kpis .kpi{border:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;padding:16px 18px}
+.kpi .l{font-size:12px;font-weight:600;color:var(--muted)}
+.kpi .v{font-family:"Playfair Display","Noto Sans KR",serif;font-size:25px;font-weight:700;font-variant-numeric:lining-nums tabular-nums;margin-top:6px;letter-spacing:-.01em}
+.kpi .s{margin-top:4px}
+.btn{border-radius:0;font-size:13px;padding:8px 16px;letter-spacing:.01em}
+.btn.sm{padding:4px 10px}
+input,select,textarea{border-radius:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:-1px}
+dialog{border-radius:0;border-top:3px solid var(--navy)}
+.tag,.dot,.bar,.bar i,.note,#toast{border-radius:0}
+.bar{height:8px}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--navy)}
+th{background:transparent;color:var(--ink);font-weight:700;font-size:12px;border-bottom:2px solid var(--navy)}
+tbody tr:hover td{background:var(--soft)}
+tfoot td{background:transparent;border-top:2px solid var(--ink)}
+.chk .mk{display:inline-block;min-width:34px;font-size:11px;font-weight:700;text-align:center;border:1px solid currentColor;padding:0 4px;margin-right:6px}
+.closed-note{border-left-color:var(--muted)}
+@media (max-width:720px){
+  header{padding-block:18px}
+  .logo{font-size:26px}
+  header h1{font-size:18px}
+  .hdmeta{gap:10px 18px}
+  .kpi .v{font-size:21px}
+}
+@media print{ .topbar,.periodbar{display:none!important} }
+
 </style>
 </head>
 <body>
+<div class="topbar"><div class="wrap">
+  <a href="../">← 경성대학교 금융투자학회 KFEC</a>
+  <span class="badge" id="modeBadge">로컬 모드</span>
+</div></div>
 <header>
-  <div class="wrap">
-    <div><h1 id="fundTitle">KFEC 실전자산운용</h1><div class="sub"><a href="../" style="color:inherit">경성대학교 금융투자학회 홈페이지</a> · 포트폴리오 관리 및 분석</div></div>
-    <div class="sub"><span id="asOf"></span><span class="badge" id="modeBadge">로컬 모드</span></div>
+  <div class="wrap hd">
+    <div class="brand">
+      <span class="logo">KFEC</span><span class="divider" aria-hidden="true"></span>
+      <div><div class="eyebrow">Asset Management</div><h1 id="fundTitle">KFEC 실전자산운용</h1></div>
+    </div>
+    <dl class="hdmeta">
+      <div><dt>운용 기간</dt><dd id="periodText">-</dd></div>
+      <div><dt>기준일</dt><dd id="asOfDate">-</dd></div>
+      <div><dt>총 평가자산</dt><dd id="asOfNav">-</dd></div>
+    </dl>
   </div>
 </header>
 <nav><div class="wrap" id="tabs">
@@ -114,6 +197,7 @@ svg text{fill:var(--muted);font-size:11px}
   <button data-t="report">운용보고서</button>
   <button data-t="set">설정·데이터</button>
 </div></nav>
+<div class="periodbar hide" id="periodBar"><div class="wrap"><span class="pl">PERIOD</span><div class="plist" id="periodList" role="group" aria-label="운용 기간 선택"></div></div></div>
 
 <main class="wrap">
 
@@ -123,6 +207,8 @@ svg text{fill:var(--muted);font-size:11px}
     아직 데이터가 없습니다. <b>설정·데이터</b> 탭에서 <b>예시 데이터 불러오기</b>로 둘러보거나,
     <b>거래내역</b> 탭에서 <b>입금(출자)</b>부터 기록해 시작하세요.
   </div>
+  <p class="note hide" id="pubEmpty" style="margin-bottom:16px">아직 공개된 운용 기간이 없습니다. 운용이 시작되면 이곳에서 보유자산, 자산배분, 성과를 확인할 수 있습니다.</p>
+  <p class="note closed-note hide" id="closedNote" style="margin-bottom:16px">운용이 <b>마감된 기간</b>입니다. 금액은 마감 시점 가격 기준이며 이후 시세는 반영되지 않습니다.</p>
   <div class="grid kpis" id="kpis"></div>
   <div class="grid two">
     <div class="card"><h3 style="margin-top:0">자산배분 (현재 vs 목표)</h3><div class="row" style="align-items:flex-start;gap:16px"><div id="donut"></div><div class="legend sp" id="allocLegend"></div></div></div>
@@ -270,6 +356,8 @@ svg text{fill:var(--muted);font-size:11px}
     <form class="f" id="setForm">
       <label>펀드 이름<input name="name"></label>
       <label>운용 시작일<input type="date" name="startDate"></label>
+      <label>운용 종료(예정)일<input type="date" name="endDate"></label>
+      <label>기간 코드 (공개 파일 이름)<input name="code" placeholder="예: 2026"></label>
       <label>벤치마크 이름<input name="benchName" placeholder="예: KOSPI"></label>
       <label>무위험수익률(연 %)<input name="rf" inputmode="decimal" placeholder="예: CD91 / 국고3년"></label>
       <label>USD 환율(원)<input name="USD" inputmode="decimal"></label>
@@ -278,6 +366,16 @@ svg text{fill:var(--muted);font-size:11px}
       <label>CNY 환율(원)<input name="CNY" inputmode="decimal"></label>
       <div><button class="btn w">저장</button></div>
     </form>
+  </div>
+  <h2 class="w">운용 기간 관리</h2>
+  <div class="card w">
+    <p style="margin-top:0">현재 기간: <span id="fundState"></span></p>
+    <p class="muted small">운용이 끝나면 마지막 평가 기록을 남긴 뒤 <b>운용 마감(북 마감)</b>을 누르세요. 마감된 기간은 마감 시점 가격으로 고정되어, 홈페이지에 공개해도 최신 시세로 바뀌지 않습니다.
+      새 기간은 <b>JSON 내보내기</b>로 백업한 뒤 <b>전체 초기화</b>하고 펀드 이름·운용 시작일·기간 코드(예: 2027)를 새로 입력해 시작합니다.</p>
+    <div class="row">
+      <button class="btn" type="button" id="closeFund">운용 마감 (북 마감)</button>
+      <button class="btn o hide" type="button" id="reopenFund">마감 취소</button>
+    </div>
   </div>
   <h2>시세 자동 갱신</h2>
   <div class="card">
@@ -302,9 +400,9 @@ svg text{fill:var(--muted);font-size:11px}
     <p class="note" id="sharedNote" style="display:none"><b>공유 모드</b>입니다. 모든 입력은 이 페이지를 쓰는 학회원 모두에게 실시간으로 반영되고, 거래·종목마다 마지막 입력자가 기록됩니다. 그래도 운용회의 뒤에는 JSON 백업을 남겨 두세요. 기존 로컬 버전 백업 파일을 <b>JSON 불러오기</b>로 올리면 그대로 옮겨집니다.</p>
     <p class="note" id="localNote">데이터는 <b>이 브라우저에만</b> 자동 저장됩니다. 다른 컴퓨터나 다른 학회원과 공유하려면 <b>JSON 내보내기</b>로 파일을 받아 공유 드라이브·카페에 올리고, 받은 사람은 <b>JSON 불러오기</b>를 하세요. 운용회의 뒤에는 꼭 백업 파일을 남겨 두세요.</p>
     <p class="note" id="pubNote" style="display:none">학회가 공개한 <b>실전자산운용 현황</b>입니다. 보기 전용이며, 데이터는 운영진이 갱신합니다. 현재가는 홈페이지 시세 파일로 자동 반영됩니다.</p>
-    <p class="note" id="adminNote" style="display:none"><b>관리자 모드</b>입니다. 입력한 내용은 이 브라우저에만 저장됩니다. 홈페이지 방문자에게 보여 주려면 <b>공개용 파일 내보내기</b>로 받은 <code>data.json</code> 을 GitHub 저장소의 <code>public/portfolio-manager/</code> 폴더에 올리세요.</p>
+    <p class="note" id="adminNote" style="display:none"><b>관리자 모드</b>입니다. 입력한 내용은 이 브라우저에만 저장됩니다. 홈페이지 방문자에게 보여 주려면 <b>공개용 파일 내보내기</b>로 받은 파일(예: <code>2026.json</code>)을 GitHub 저장소의 <code>public/portfolio-manager/funds/</code> 폴더에 올리세요. 기간마다 파일이 하나씩 쌓여 방문자가 지난 기간도 볼 수 있습니다.</p>
     <div class="row">
-      <button class="btn w admin-only" id="exportPublic" type="button">공개용 파일 내보내기 (data.json)</button>
+      <button class="btn w admin-only" id="exportPublic" type="button">공개용 파일 내보내기</button>
       <button class="btn o w admin-only" id="loadPublic" type="button">공개 데이터 불러오기</button>
       <button class="btn" id="exportJson">JSON 내보내기 (백업)</button>
       <label class="btn o w" style="flex-direction:row;color:var(--navy)">JSON 불러오기<input type="file" id="importJson" accept=".json,application/json" class="hide"></label>
@@ -382,11 +480,11 @@ svg text{fill:var(--muted);font-size:11px}
 /* ============ 기본 정의 ============ */
 const KEY = 'kfec-pm-v1';
 const CLS = {
-  stock:{label:'주식', color:'#1f5fbf'},
-  gold:{label:'금현물', color:'#c99a12'},
-  bond:{label:'채권', color:'#2e8b57'},
-  other:{label:'기타(ETF·대체)', color:'#8a5cc8'},
-  cash:{label:'현금', color:'#8e99a8'}
+  stock:{label:'주식', color:'#06377b'},
+  gold:{label:'금현물', color:'#b08d3e'},
+  bond:{label:'채권', color:'#3f7d6e'},
+  other:{label:'기타(ETF·대체)', color:'#6b7fa6'},
+  cash:{label:'현금', color:'#b7bfca'}
 };
 const CLS_KEYS = Object.keys(CLS);
 const TX = {deposit:'입금', withdraw:'출금', buy:'매수', sell:'매도', income:'배당·이자', fee:'비용'};
@@ -407,11 +505,15 @@ const sign = v => v > 1e-9 ? 'up' : v < -1e-9 ? 'down' : '';
 const DAY = 864e5;
 const parseD = s => { const [y,m,d] = String(s).split('-').map(Number); return Date.UTC(y, m-1, d); };
 const fmtD = t => new Date(t).toISOString().slice(0, 10);
+const dotD = d => d ? String(d).slice(0, 10).replaceAll('-', '.') : '';
+const fundCode = f => String(f.code || (f.startDate || today()).slice(0, 4)).trim().replace(/[^0-9A-Za-z_-]/g, '-');
+const periodHtml = f => (f.startDate ? `${dotD(f.startDate)} – ${f.endDate ? dotD(f.endDate) : ''}` : '기간 미설정') +
+  `<span class="st">${f.closed ? '마감' : '운용 중'}</span>`;
 
 function blank(){
   return {
     version: 1,
-    fund: {name:'KFEC 실전자산운용 펀드', startDate:'', benchName:'KOSPI', rf:3.0},
+    fund: {name:'KFEC 실전자산운용 펀드', startDate:'', endDate:'', code:'', closed:false, benchName:'KOSPI', rf:3.0},
     fx: {USD:1400, JPY:9.3, EUR:1500, CNY:195},
     targets: {
       stock:{t:50, min:30, max:70}, gold:{t:15, min:5, max:25}, bond:{t:25, min:10, max:40},
@@ -426,8 +528,8 @@ const DEFAULT_PRICE_URL = 'https://kfec-official.github.io/kfec-website/prices.j
 let S = load();
 /* 공유 모드(claude.ai Artifact의 db)일 때의 상태 */
 const SH = {on:false, db:null, user:null, uid:null, canWrite:true, ready:false};
-/* 공개 모드(홈페이지에서 연 방문자 화면): 운영진이 올린 data.json 을 보기 전용으로 표시 */
-const PUB = {on:false, missing:false};
+/* 공개 모드(홈페이지에서 연 방문자 화면): 운영진이 올린 기간 파일(funds/*.json)을 보기 전용으로 표시 */
+const PUB = {on:false, missing:false, funds:[], code:''};
 const ADMIN = /[?&#]admin\b/.test(location.search + location.hash);
 const ON_WEB = /^https?:$/.test(location.protocol);
 
@@ -457,7 +559,7 @@ function save(){
     }
   } else {
     try { localStorage.setItem(KEY, JSON.stringify(S)); $('#saveInfo').textContent = '마지막 자동 저장: ' + new Date().toLocaleString('ko-KR'); }
-    catch(e) { $('#saveInfo').textContent = '⚠ 브라우저 저장이 막혀 있습니다. JSON 내보내기로 백업하세요.'; }
+    catch(e) { $('#saveInfo').textContent = '주의: 브라우저 저장이 막혀 있습니다. JSON 내보내기로 백업하세요.'; }
   }
   render();
 }
@@ -670,9 +772,9 @@ function lineChart(series, opts = {}){
   const lab = [pts[0], pts[Math.floor(pts.length/2)], pts.at(-1)].map((p, i) => `<text x="${X(parseD(p.d))}" y="${H-8}" text-anchor="${['start','middle','end'][i]}">${p.d}</text>`).join('');
   const base = `<line x1="${L}" x2="${W-R}" y1="${Y(1000)}" y2="${Y(1000)}" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".6"/>`;
   const b = path('b');
-  const legend = `<div class="row small muted" style="gap:14px"><span><i class="dot" style="background:var(--navy)"></i>${esc(S.fund.name)}</span>${b ? `<span><i class="dot" style="background:#c99a12"></i>${esc(S.fund.benchName || '벤치마크')}</span>` : ''}</div>`;
+  const legend = `<div class="row small muted" style="gap:14px"><span><i class="dot" style="background:var(--navy)"></i>${esc(S.fund.name)}</span>${b ? `<span><i class="dot" style="background:#b08d3e"></i>${esc(S.fund.benchName || '벤치마크')}</span>` : ''}</div>`;
   return `${legend}<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="기준가 추이 차트">${grid}${y0 < 1000 && y1 > 1000 ? base : ''}
-    ${b ? `<path d="${b}" fill="none" stroke="#c99a12" stroke-width="2"/>` : ''}
+    ${b ? `<path d="${b}" fill="none" stroke="#b08d3e" stroke-width="2"/>` : ''}
     <path d="${path('v')}" fill="none" stroke="var(--navy)" stroke-width="2.5"/>${lab}</svg>`;
 }
 function barList(items){ // items: [{l, v, c}] v=비중
@@ -701,14 +803,18 @@ function checks(c){
   c.warn.forEach(w => out.push(['warn', w]));
   return out;
 }
-const checkHtml = list => list.length ? list.map(([k, m]) => `<li class="${k}">${k === 'ok' ? '✓' : '⚠'} <span style="color:var(--ink)">${esc(m)}</span></li>`).join('') : '<li class="muted">데이터가 없습니다.</li>';
+const checkHtml = list => list.length ? list.map(([k, m]) => `<li class="${k}"><span class="mk">${k === 'ok' ? '적합' : '점검'}</span><span style="color:var(--ink)">${esc(m)}</span></li>`).join('') : '<li class="muted">데이터가 없습니다.</li>';
 
 /* ============ 렌더링 ============ */
 function render(){
   const c = compute(), pf = performance();
   $('#fundTitle').textContent = S.fund.name || 'KFEC 실전자산운용';
-  $('#asOf').textContent = `기준일 ${today()} · 총자산 ${won(c.nav)}`;
-  $('#firstRun').classList.toggle('hide', S.txs.length > 0);
+  $('#asOfDate').textContent = S.fund.closed && S.fund.endDate ? dotD(S.fund.endDate) + ' (마감)' : dotD(today());
+  $('#asOfNav').textContent = won(c.nav);
+  $('#periodText').innerHTML = PUB.on && PUB.missing ? '공개 준비 중' : periodHtml(S.fund);
+  $('#closedNote').classList.toggle('hide', !S.fund.closed);
+  $('#firstRun').classList.toggle('hide', S.txs.length > 0 || PUB.on);
+  $('#pubEmpty').classList.toggle('hide', !(PUB.on && PUB.missing));
   $('#priceInfo').textContent = S.prices?.lastApplied ? `마지막 시세 자동 반영: ${new Date(S.prices.lastApplied).toLocaleString('ko-KR')} 생성분` : '';
   renderDash(c, pf); renderHold(c); renderTx(); renderPerf(c, pf); renderRebal(c); renderAsset(c); renderSet();
   if ($('#tab-report').classList.contains('on')) renderReport();
@@ -831,7 +937,7 @@ function renderRebal(c){
 function renderAsset(c){
   const st = c.holds.filter(h => h.a.cls === 'stock' && h.qty > 0), stTot = st.reduce((s, h) => s + h.value, 0);
   const sec = {}; st.forEach(h => { const k = h.a.sector || '미분류'; sec[k] = (sec[k] || 0) + h.value; });
-  const pal = ['#1f5fbf','#2e8b57','#c99a12','#8a5cc8','#d0573a','#2a9bb3','#7a8699','#b5487a'];
+  const pal = ['#06377b','#3f7d6e','#b08d3e','#6b7fa6','#8c4a3c','#4f8fb0','#7a8699','#9a7a9e'];
   $('#sectorBox').innerHTML = barList(Object.entries(sec).sort((a, b) => b[1] - a[1]).map(([l, v], i) => ({l, v: v / (stTot || 1), c: pal[i % pal.length]})));
   const cur = {KRW: c.cash}; c.holds.forEach(h => { cur[h.a.currency] = (cur[h.a.currency] || 0) + h.value; });
   $('#fxBox').innerHTML = barList(Object.entries(cur).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([l, v], i) => ({l: l === 'KRW' ? 'KRW (원화)' : l, v: v / (c.nav || 1), c: pal[i % pal.length]}))) +
@@ -866,7 +972,9 @@ function goldCalc(){
 
 function renderSet(){
   const f = $('#setForm'); if (f.contains(document.activeElement)) return;
-  f.name.value = S.fund.name; f.startDate.value = S.fund.startDate || ''; f.benchName.value = S.fund.benchName || ''; f.rf.value = S.fund.rf;
+  f.name.value = S.fund.name; f.startDate.value = S.fund.startDate || ''; f.endDate.value = S.fund.endDate || ''; f.code.value = S.fund.code || '';
+  $('#fundState').innerHTML = `${periodHtml(S.fund)} · 공개 파일 이름 <code>${esc(fundCode(S.fund))}.json</code>`;
+  $('#closeFund').classList.toggle('hide', !!S.fund.closed); $('#reopenFund').classList.toggle('hide', !S.fund.closed); f.benchName.value = S.fund.benchName || ''; f.rf.value = S.fund.rf;
   ['USD','JPY','EUR','CNY'].forEach(k => f[k].value = S.fx[k]);
   const pf = $('#priceForm');
   if (!pf.contains(document.activeElement)){ pf.url.value = S.prices?.url || DEFAULT_PRICE_URL; pf.auto.checked = autoOn(); }
@@ -875,8 +983,11 @@ function renderSet(){
 
 function renderReport(){
   const rf = $('#reportForm');
-  if (!rf.to.value) rf.to.value = today();
-  if (!rf.from.value){ const d = new Date(); d.setDate(1); rf.from.value = d.toLocaleDateString('sv-SE'); }
+  if (!rf.to.value) rf.to.value = S.fund.closed && S.fund.endDate ? S.fund.endDate : today();
+  if (!rf.from.value){
+    if (S.fund.closed && S.fund.startDate) rf.from.value = S.fund.startDate;
+    else { const d = new Date(); d.setDate(1); rf.from.value = d.toLocaleDateString('sv-SE'); }
+  }
   if (document.activeElement !== rf.comment) rf.comment.value = S.report.comment || '';
   const from = rf.from.value, to = rf.to.value;
   const c = compute(to), cs = compute(prevDay(from)), pf = performance();
@@ -1084,7 +1195,7 @@ $('#reportPrint').onclick = () => { S.report.comment = $('#reportForm').comment.
 // 설정
 $('#setForm').onsubmit = e => {
   e.preventDefault(); const f = e.target;
-  Object.assign(S.fund, {name: f.name.value.trim() || 'KFEC 실전자산운용 펀드', startDate: f.startDate.value, benchName: f.benchName.value.trim(), rf: num(f.rf.value)});
+  Object.assign(S.fund, {name: f.name.value.trim() || 'KFEC 실전자산운용 펀드', startDate: f.startDate.value, endDate: f.endDate.value, code: f.code.value.trim(), benchName: f.benchName.value.trim(), rf: num(f.rf.value)});
   ['USD','JPY','EUR','CNY'].forEach(k => S.fx[k] = num(f[k].value) || S.fx[k]);
   document.activeElement?.blur(); save(); say('저장했습니다.');
 };
@@ -1099,14 +1210,23 @@ async function download(name, text, type = 'application/json'){
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 $('#exportJson').onclick = () => download(`kfec-portfolio-${today()}.json`, JSON.stringify(S, null, 2));
-$('#exportPublic').onclick = () => download('data.json', JSON.stringify(S));
+$('#exportPublic').onclick = () => { const code = fundCode(S.fund); download(code + '.json', JSON.stringify({...S, fund: {...S.fund, code}})); };
+$('#closeFund').onclick = async () => {
+  if (!(await ask('이 운용 기간을 마감합니다. 마감 후에는 시세가 자동 반영되지 않습니다. 마지막 평가 기록을 남기셨나요?', '마감'))) return;
+  S.fund.closed = true; if (!S.fund.endDate) S.fund.endDate = today(); save(); toast('운용을 마감했습니다. 공개용 파일을 다시 내보내 올려 주세요.', 5000);
+};
+$('#reopenFund').onclick = () => { S.fund.closed = false; save(); toast('마감을 취소했습니다.'); };
 $('#loadPublic').onclick = async () => {
   try {
-    const res = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    const list = await fetchFunds();
+    if (!list.length) throw new Error('공개된 기간이 없습니다');
+    const code = await ask('불러올 운용 기간 코드를 입력하세요. 공개된 기간: ' + list.map(f => f.code + (f.closed ? '(마감)' : '')).join(', '), '불러오기', list[0].code);
+    if (code == null) return;
+    const f = list.find(x => x.code === code.trim());
+    if (!f) throw new Error('해당 기간이 없습니다');
+    const res = await fetch(f.file + '?t=' + Date.now(), {cache: 'no-store'});
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = await res.json();
-    if (!(await ask('홈페이지에 공개된 데이터로 이 브라우저의 데이터를 바꿉니다. 계속할까요?', '불러오기'))) return;
-    await replaceAll(d); toast('공개 데이터를 불러왔습니다.');
+    await replaceAll(await res.json()); toast(f.code + ' 기간을 불러왔습니다.');
   } catch(e){ toast('공개 데이터를 불러오지 못했습니다 (' + (e.message || e) + ').'); }
 };
 $('#importJson').onchange = e => {
@@ -1190,6 +1310,7 @@ const LS_AUTO = 'kfec-pm-autoprice';
 const autoOn = () => { try { return localStorage.getItem(LS_AUTO) !== '0'; } catch(e) { return true; } };
 const quoteKey = a => String(a.quote || a.ticker || '').trim();
 async function refreshPrices(auto = false){
+  if (S.fund.closed){ if (!auto) toast('마감된 운용 기간에는 시세를 반영하지 않습니다.'); return; }
   const url = (S.prices && S.prices.url) || DEFAULT_PRICE_URL;
   let data;
   try {
@@ -1427,18 +1548,43 @@ async function startShared(){
 }
 
 /* ============ 시작 ============ */
-/** 홈페이지 주소로 연 방문자: 공개 데이터(data.json)를 보기 전용으로 표시 */
+/** 홈페이지 주소로 연 방문자: 공개된 운용 기간 파일을 보기 전용으로 표시 */
+/** 공개된 운용 기간 목록 (홈페이지 빌드 때 funds 폴더에서 자동 생성) */
+async function fetchFunds(){
+  const res = await fetch('funds.json?t=' + Date.now(), {cache: 'no-store'});
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const list = await res.json();
+  return Array.isArray(list) ? list : [];
+}
+function renderPeriodBar(){
+  const bar = $('#periodBar');
+  bar.classList.toggle('hide', !PUB.funds.length);
+  $('#periodList').innerHTML = PUB.funds.map(f => `<button type="button" data-code="${esc(f.code)}" aria-pressed="${f.code === PUB.code}">${esc(f.label || f.code)}<span class="pd">${f.closed ? '마감' : '운용 중'}</span></button>`).join('');
+  $$('#periodList button').forEach(b => b.onclick = () => loadFund(b.dataset.code));
+}
+async function loadFund(code){
+  const f = PUB.funds.find(x => x.code === code) || PUB.funds[0];
+  if (!f) return;
+  PUB.code = f.code; renderPeriodBar();
+  { const rf = $('#reportForm'); rf.from.value = ''; rf.to.value = ''; }
+  try {
+    const res = await fetch(f.file + '?t=' + Date.now(), {cache: 'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    S = migrate(await res.json());
+    if (f.closed) S.fund.closed = true;
+  } catch(e){ S = blank(); toast('이 기간의 데이터를 불러오지 못했습니다.'); }
+  try { const u = new URL(location.href); u.searchParams.set('fund', f.code); history.replaceState(null, '', u); } catch(e) {}
+  render();
+  if (!S.fund.closed && S.assets.length) refreshPrices(true);
+}
 async function startPublic(){
   if (!ON_WEB || ADMIN || (window.claude && typeof window.claude.use === 'function')) return false;
   PUB.on = true; S = blank(); applyMode(); render();
-  try {
-    const res = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    S = migrate(await res.json());
-  } catch(e){ PUB.missing = true; }
-  render();
-  if (PUB.missing) toast('아직 공개된 운용 데이터가 없습니다.', 5000);
-  else if (S.assets.length) refreshPrices(true);
+  try { PUB.funds = await fetchFunds(); } catch(e){ PUB.funds = []; }
+  if (!PUB.funds.length){ PUB.missing = true; render(); return true; }
+  const want = new URLSearchParams(location.search).get('fund');
+  const first = PUB.funds.find(f => f.code === want) || PUB.funds.find(f => !f.closed) || PUB.funds[0];
+  await loadFund(first.code);
   return true;
 }
 (async () => {
